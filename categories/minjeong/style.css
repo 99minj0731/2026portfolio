@@ -13,7 +13,7 @@ Profile Page
 }
 
 .profile-intro {
-  max-width: 720px;
+  max-width: 1500px;
   word-break: keep-all;
 }
 
@@ -467,7 +467,7 @@ Profile Page
 
 /* Journey — flexible photo archive, scoped to profile */
 .journey-list {
-  margin-top: clamp(56px, 8vw, 110px);
+  /* margin-top: clamp(56px, 8vw, 110px); */
   border-top: 1px solid var(--ink, #111);
 }
 .journey-chapter {
@@ -478,7 +478,7 @@ Profile Page
 .journey-index {
   margin: 0 0 18px;
   color: var(--muted, #767676);
-  font-size: 0.75rem;
+  font-size: 1rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -490,7 +490,7 @@ Profile Page
   word-break: keep-all;
 }
 .journey-description {
-  max-width: 760px;
+  max-width: 1500px;
   margin: 20px 0 0;
   color: #555;
   font-size: clamp(1rem, 1.25vw, 1.15rem);
@@ -509,11 +509,16 @@ Profile Page
 }
 .journey-gallery img {
   display: block;
+  filter: grayscale(100%);
+  transition: filter 0.4s ease;
   height: 280px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   background: transparent;
+}
+.journey-gallery img:hover {
+  filter: grayscale(0%);
 }
 
 @media (max-width: 640px) {
