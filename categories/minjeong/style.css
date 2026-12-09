@@ -555,11 +555,11 @@ Profile Page
   min-width: 0;
 }
 .skill-icons img {
-  display: block;
-  width: clamp(36px, 4vw, 48px);
-  height: clamp(36px, 4vw, 48px);
-  object-fit: contain;
-  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 /* Scroll reveal — content remains visible without JavaScript */
