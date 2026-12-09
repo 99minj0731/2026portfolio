@@ -464,3 +464,121 @@ Profile Page
   background: #111;
   color: #fff;
 }
+
+/* Journey — flexible photo archive, scoped to profile */
+.journey-list {
+  margin-top: clamp(56px, 8vw, 110px);
+  border-top: 1px solid var(--ink, #111);
+}
+.journey-chapter {
+  padding: clamp(36px, 5vw, 72px) 0;
+  border-bottom: 1px solid var(--line, #dedede);
+  min-width: 0;
+}
+.journey-index {
+  margin: 0 0 18px;
+  color: var(--muted, #767676);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.journey-chapter h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  word-break: keep-all;
+}
+.journey-description {
+  max-width: 760px;
+  margin: 20px 0 0;
+  color: #555;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.journey-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 32px;
+}
+.journey-gallery:empty {
+  display: none;
+}
+.journey-gallery img {
+  display: block;
+  height: 280px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .journey-gallery {
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .journey-gallery img {
+    height: 180px;
+    max-width: 100%;
+  }
+}
+
+/* Current work — nested within Journey 11 */
+.journey-work {
+  margin-top: clamp(48px, 7vw, 90px);
+}
+.journey-work h4 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  word-break: keep-all;
+}
+.journey-work .capability-grid {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.journey-work .capability-item h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.8rem);
+}
+
+/* Skills — flexible icon rows */
+.skill-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+  min-width: 0;
+}
+.skill-icons img {
+  display: block;
+  width: clamp(36px, 4vw, 48px);
+  height: clamp(36px, 4vw, 48px);
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* Scroll reveal — content remains visible without JavaScript */
+.journey-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.journey-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
